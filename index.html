@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHUEI FC 練習予定</title>
+<!-- ホーム画面のアイコン（iPhone / Android） -->
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="練習予定">
+<meta name="theme-color" content="#1b2a4a">
+<style>
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         font-family:-apple-system,"Hiragino Sans",sans-serif; background:#1b2a4a; color:#fff; text-align:center; padding:24px; box-sizing:border-box; }
+  img { width:96px; height:96px; border-radius:22px; background:#fff; margin-bottom:16px; }
+  h1 { font-size:20px; margin:0 0 12px; }
+  .box { background:rgba(255,255,255,.1); border-radius:12px; padding:16px; text-align:left; line-height:1.8; font-size:15px; max-width:360px; }
+  .btn { display:inline-block; margin-top:20px; background:#f28c28; color:#fff; padding:12px 24px; border-radius:24px; font-weight:bold; text-decoration:none; }
+  .hide { display:none; }
+</style>
+</head>
+<body>
+  <img src="apple-touch-icon.png" alt="">
+  <h1>SHUEI FC 練習予定</h1>
+
+  <!-- 配布用URL（末尾に ?add）で開いたときだけ表示する案内 -->
+  <div id="guide" class="hide">
+    <div class="box">
+      <b>ホーム画面に追加する方法</b><br>
+      iPhone：下の共有ボタン（□↑）→「ホーム画面に追加」<br>
+      Android：右上の︙ →「ホーム画面に追加」
+    </div>
+  </div>
+  <p id="opening" class="hide">練習予定を開いています…</p>
+  <a id="go" class="btn" href="#">練習予定を開く</a>
+
+<script>
+  // 予定表アプリ（Apps Script）のURL
+  var APP_URL = "https://script.google.com/a/macros/showa-shuei.ed.jp/s/AKfycbwaRqUq0qtRYsAZz3Cf47uJpUGVIGYKF_R0SWQ2eV1o9w3Ckv0pL2Wl2gSLXpbAdfw6/exec";
+  document.getElementById("go").href = APP_URL;
+
+  if (location.search.indexOf("add") !== -1) {
+    // 案内を表示し、URLから ?add を消しておく（ホーム画面には ?add なしのURLが保存される）
+    document.getElementById("guide").classList.remove("hide");
+    history.replaceState(null, "", location.pathname);
+  } else {
+    // ホーム画面のアイコンから開いたときは、すぐ予定表へ移動
+    document.getElementById("opening").classList.remove("hide");
+    location.replace(APP_URL);
+  }
+</script>
+</body>
+</html>
