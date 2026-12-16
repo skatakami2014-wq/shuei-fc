@@ -249,7 +249,7 @@ function oppHtml(name) {
   const lab = { w: '勝', l: '負', dr: '分' };
   const rows = (o.games || []).map(g => { const r = resultOf(g.score);
     return `<div class="rr"><span class="rd">${g.m}/${g.d}</span><span class="rc">${g.comp ? '（' + esc(g.comp) + '）' : ''}</span><span class="rv">vs ${esc(g.vs)}</span><span class="rs ${r}">${r ? '<i>' + lab[r] + '</i>' : ''}${esc(g.score)}</span></div>`; }).join('');
-  return `<div class="opp">${o.league ? `<div class="lg">${esc(o.name)}の所属：<b>${esc(o.league)}</b></div>` : ''}${rows ? `<div class="rh">${esc(o.name)}の直近の戦績</div>${rows}` : ''}</div>`;
+  return `<div class="opp">${o.league ? `<div class="lg">${esc(o.name)}の所属：<b>${esc(o.league)}</b></div>` : ''}${rows ? `<div class="rh">${esc(o.name)}の直近の戦績</div>${rows}` : ''}${rows && o.src ? `<div class="src">出典：${esc(o.src)}</div>` : ''}</div>`;
 }
 // 次の試合と、フォーメーション動画
 const VIDEOS = DATA.videos || [];
