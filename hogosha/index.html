@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHUEI FC 練習予定（保護者用）</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="emblem.webp">
+<meta charset="utf-8">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Oswald:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<style>
+:root{--navy:#14254a;--or:#f26b1d;--bg:#f4f6fa;--card:#fff;--ink:#14203a;--mute:#465170;--line:#e0e4ec;
+  --tr:#1f6fd1;--tm:#f26b1d;--game:#c8102e;--off:#9aa3b5;--other:#2e7d6b}
+@media (prefers-color-scheme:dark){:root{--bg:#0c1428;--card:#15213d;--ink:#e9edf6;--mute:#9aa6c2;--line:#26345a;--tr:#5a9cf0;--off:#5d6a85}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Zen Kaku Gothic New",system-ui,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px}
+header{background:var(--navy);color:#fff;border-bottom:6px solid var(--or);padding:18px 0 14px}
+.hd{display:flex;align-items:center;gap:14px}
+.emb{width:64px;height:64px;flex:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.35))}
+.lnks{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.lnk{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;background:var(--or);color:#fff;font-size:16px;font-weight:700;text-decoration:none}
+.club{font:600 13px/1 Oswald,sans-serif;letter-spacing:.04em;color:#ffb37f}
+h1{margin:6px 0 0;font-size:28px;line-height:1.1;font-weight:900}
+.upd{font-size:14px;color:#c9d3ea;margin-top:4px}
+.hero{margin:16px 0}
+.card{background:var(--card);border:2px solid var(--or);border-radius:16px;padding:16px 18px}
+.cap{font-size:16px;color:var(--mute);font-weight:700}
+.big{display:flex;align-items:center;gap:10px;margin:6px 0 4px;flex-wrap:wrap}
+.big .date{font:600 38px/1 Oswald,sans-serif}.big .wk{font-size:20px;font-weight:700}.card .tag{font-size:18px;padding:4px 16px}.card .det{font-size:22px;line-height:1.5}.card .ev{font-size:17px}
+.tag{display:inline-block;border-radius:999px;padding:3px 12px;font-size:16px;font-weight:700;color:#fff;white-space:nowrap}
+.k-tr{background:var(--tr)}.k-tm{background:var(--tm)}.k-game{background:var(--game)}.k-off{background:var(--off)}.k-other{background:var(--other)}.k-none{background:transparent;color:var(--mute);padding:0}
+.det{white-space:pre-line;font-weight:700;font-size:18px}
+.ev{white-space:pre-line;font-size:16px;color:var(--mute)}
+.abs{font-size:16px;color:var(--mute);margin-top:4px}
+.abs b{color:var(--ink);font-weight:700}
+.form{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--or);color:#fff;font-weight:700;text-decoration:none;margin:0 0 16px}
+nav{display:flex;gap:6px;overflow-x:auto;padding:4px 0 10px;scroll-snap-type:x proximity}
+nav button{flex:none;min-height:46px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:17px;font-weight:700;padding:0 16px;cursor:pointer}
+nav button.on{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:700}
+.list{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.day{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;padding:14px 14px;border-top:1px solid var(--line)}
+.day:first-child{border-top:0}
+.day .dn{text-align:center}
+.day .dn b{display:block;font:600 28px/1.1 Oswald,sans-serif}
+.day .dn span{font-size:15px;font-weight:700;color:var(--mute)}
+.sat .dn span{color:#2a6fdb}.sun .dn span,.hol .dn span{color:#d33}
+.day.past{opacity:.55}
+.day.today{background:color-mix(in srgb,var(--or) 12%,var(--card));box-shadow:inset 4px 0 0 var(--or)}
+.line1{display:flex;gap:8px;align-items:baseline;flex-wrap:wrap}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:15px;color:var(--mute);margin:14px 0 40px}
+.legend span{display:flex;align-items:center;gap:4px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.more{display:block;width:100%;min-height:50px;border:0;border-bottom:1px solid var(--line);background:var(--card);color:var(--navy);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+@media (prefers-color-scheme:dark){.more{color:var(--ink)}}
+.empty{padding:24px;text-align:center;color:var(--mute)}
+header{padding:0;border-bottom:4px solid var(--or)}
+.banner{max-width:1100px;margin:0 auto;position:relative;overflow:hidden}
+.banner img{display:block;width:100%;height:auto;aspect-ratio:4/1}
+.banner::after{content:"";position:absolute;left:0;right:0;bottom:0;height:28%;background:linear-gradient(rgba(20,37,74,0),var(--navy))}
+.hd{gap:12px;padding-top:8px;padding-bottom:12px}
+.emb{width:44px;height:44px}
+.ttl{display:flex;flex-direction:column;justify-content:center}
+h1{margin:0;font-size:26px;letter-spacing:.06em;line-height:1.15}
+.upd{margin-top:2px}
+.absl{margin-left:auto;align-self:center;font-size:13px;font-weight:700;color:#c9d3ea;border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:6px 12px;text-decoration:none;white-space:nowrap}
+.absl:hover{background:rgba(255,255,255,.1)}
+.theme{background:var(--card);border:2px solid var(--navy);border-radius:16px;padding:14px 16px;margin:16px 0 0}
+@media (prefers-color-scheme:dark){.theme{border-color:#5a9cf0}}
+.theme .cap{color:var(--or)}
+.theme h2{margin:2px 0 6px;font-size:22px;line-height:1.35}
+.theme .pts{white-space:pre-line;font-size:16px;margin:0 0 10px}
+.theme .by{font-size:13px;color:var(--mute);margin-top:8px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.theme .by a{color:var(--tr);font-weight:700;text-decoration:none}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.th{position:relative;border-radius:10px;overflow:hidden;background:#26345a;aspect-ratio:16/9;cursor:pointer;border:0;padding:0;display:block;width:100%}
+.th img{width:100%;height:100%;object-fit:cover;display:block}
+.th .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.th .pl i{width:46px;height:46px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.th .pl i:after{content:"";border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.th .tt{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 6px;font-size:13px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75));text-align:left;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(5,10,25,.8);display:none;align-items:center;justify-content:center;padding:12px;z-index:10}
+.ov.on{display:flex}
+.ovb{background:var(--card);color:var(--ink);border-radius:16px;width:100%;max-width:720px;padding:14px}
+.ovb h3{margin:0 0 8px;font-size:19px}
+.vid{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;overflow:hidden}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ovb .cl{margin-top:10px;width:100%;min-height:46px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.newv{display:block;margin-top:10px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--or) 12%,var(--card));color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+.theme.slim{padding:6px;border-width:1px}.theme.slim .newv{margin:0}
+/* 上部（タイトルなしのすっきりした帯） */
+.hd{gap:10px;padding-top:6px;padding-bottom:8px;min-height:46px}
+.emb{width:34px;height:34px}
+.ttl .club2{font-size:12px;font-weight:800;letter-spacing:.12em;color:#ffb37f;line-height:1.2}
+.ttl .upd{margin-top:1px;font-size:13px}
+.hero{display:none}
+/* テーマ欄 */
+.theme .cap{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.theme .cap .cd{background:var(--or);color:#fff;border-radius:999px;padding:2px 12px;font-size:15px;font-weight:800;white-space:nowrap}
+.theme .nm{font-size:14px;color:var(--mute);font-weight:700;margin-top:2px}
+.newv{display:flex;justify-content:space-between;align-items:center;gap:8px;white-space:nowrap;overflow:hidden}
+.newv span{overflow:hidden;text-overflow:ellipsis}
+.newv .sm{font-size:13px;color:var(--mute);flex:none}
+/* 一覧・カレンダー切り替え */
+.viewsw{display:flex;gap:6px;margin:0 0 10px}
+.viewsw button{flex:1;min-height:42px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.viewsw button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.cal{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px}
+.cgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.cw{text-align:center;font-size:13px;font-weight:700;color:var(--mute);padding:2px 0}
+.cw.sun{color:#d33}.cw.sat{color:#2a6fdb}
+.cc{min-height:62px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);padding:3px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font:inherit;cursor:pointer;overflow:hidden}
+.cc.empty{border:0;background:transparent;cursor:default}
+.cc.past{opacity:.5}
+.cc.today{border:2px solid var(--or);background:color-mix(in srgb,var(--or) 10%,var(--card))}
+.cn{font-size:15px;font-weight:800;line-height:1.2}
+.cn.sun{color:#d33}.cn.sat{color:#2a6fdb}
+.cb{font-size:11px;font-weight:800;color:#fff;border-radius:6px;padding:0 4px;line-height:1.5;white-space:nowrap}
+.ct{font-size:10px;line-height:1.2;color:var(--mute);width:100%;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chint{font-size:13px;color:var(--mute);text-align:center;margin:8px 0 2px}
+.day.flash{animation:fl 1.6s ease}
+@keyframes fl{0%,40%{background:color-mix(in srgb,var(--or) 30%,var(--card))}100%{background:transparent}}
+.sl4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:8px}
+.th4{position:relative;width:100%;aspect-ratio:16/10;border-radius:8px;overflow:hidden;border:0;padding:0;background:#26345a;cursor:pointer;display:block}
+.th4.none{background:color-mix(in srgb,var(--mute) 18%,var(--card));cursor:default}
+.th4 img{width:100%;height:100%;object-fit:cover;display:block}
+.th4 .lb{position:absolute;left:0;right:0;bottom:0;padding:10px 3px 3px;font-size:11px;font-weight:800;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.8));text-align:center;white-space:nowrap}
+.th4.none .lb{background:none;color:var(--mute);top:0;display:flex;align-items:center;justify-content:center;padding:0}
+.th4 .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding-bottom:12px}
+.th4 .pl i{width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center}
+.th4 .pl i:after{content:"";border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:2px}
+.by4{font-size:10.5px;color:var(--mute);text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.theme h2,.theme .pts{display:none}
+.ovby{font-size:13px;color:var(--mute)}
+.th4 .ic4{position:absolute;left:3px;top:3px;width:36%;max-width:38px;border-radius:6px;height:auto;box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.th4.none{background:#1a2c55}
+.th4.none .ic4{position:static;width:auto;max-width:none;height:100%;margin:0 auto;display:block;box-shadow:none;border-radius:0}
+/* フォーメーション動画（3本） */
+.sl3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.th4 video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;background:#0c1428}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.pt{font-size:17px;font-weight:900;color:#fff;line-height:1.3}
+.hd{padding-top:10px;padding-bottom:10px}.emb{width:42px;height:42px}
+.note{font-size:13px;color:var(--mute);text-align:center;margin:-28px 0 30px}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hd">
+  <img class="emb" alt="エンブレム" src="emblem.webp">
+  <div class="ttl"><div class="club2">SHUEI FOOTBALL CLUB</div><div class="pt">練習予定（保護者用）</div><div class="upd" id="upd"></div></div>
+</div>
+</header>
+
+<main class="wrap">
+  <section class="theme" id="theme" hidden></section>
+  <div class="hero">
+    <div class="card" id="today"></div>
+  </div>
+  <nav id="months"></nav>
+  <div class="viewsw" id="viewsw"><button type="button" data-view="list" class="on">リスト</button><button type="button" data-view="cal">カレンダー</button></div>
+  <div class="list" id="list"></div>
+  <div class="cal" id="cal" hidden></div>
+  <div class="legend">
+    <span><i style="background:var(--tr)"></i>練習</span>
+    <span><i style="background:var(--tm)"></i>練習試合</span>
+    <span><i style="background:var(--game)"></i>公式戦</span>
+    <span><i style="background:var(--off)"></i>OFF</span>
+    <span>(H)ホーム (A)アウェイ</span>
+  </div>
+</main>
+
+<p class="note" id="gen"></p>
+<div class="ov" id="ov"><div class="ovb" id="ovb"></div></div>
+<script>
+fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(start).catch(e => { console.error(e); document.getElementById('list').innerHTML = '<div class="empty">予定を読みこめませんでした。時間をおいて開き直してください。</div>'; });
+function start(DATA) {
+DATA.absences = [];
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad = n => String(n).padStart(2, '0');
+const key = (y, m, d) => y + '-' + pad(m) + '-' + pad(d);
+const now = new Date();
+const TODAY = key(now.getFullYear(), now.getMonth() + 1, now.getDate());
+const WD = '日月火水木金土';
+
+// すべての日を1本の並びにする
+const all = [];
+DATA.months.forEach(mo => mo.days.forEach(d => all.push(Object.assign({ k: key(mo.y, mo.m, d.d), y: mo.y, m: mo.m }, d))));
+all.sort((a, b) => a.k.localeCompare(b.k));
+
+const absOn = k => DATA.absences.filter(a => a.s <= k && k <= a.e).map(a => a.name);
+const wd = x => x.w || WD[new Date(x.y, x.m - 1, x.d).getDay()];
+const tag = x => x.title ? `<span class="tag k-${x.kind}">${esc(x.title)}</span>` : '<span class="tag k-none">予定なし</span>';
+// リンクの文字は本文から外して、ボタンとして表示する
+const strip = (s, links) => (links || []).reduce((t, l) => t.split(l.text).join(''), s || '').replace(/\n{2,}/g, '\n').trim();
+const linkHtml = x => ''; const _linkHtmlSchool = x => (x.links && x.links.length) ? `<div class="lnks">${x.links.map(l => `<a class="lnk" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.text.replace(/^▶\s*/, ''))}を開く</a>`).join('')}</div>` : '';
+// 名前が届いていない人（部員・保護者）には人数だけを出す
+const absHtml = k => { const n = absOn(k); if (!n.length) return ''; return n.some(Boolean) ? `<div class="abs">欠席：<b>${n.filter(Boolean).map(esc).join('、')}</b></div>` : `<div class="abs">欠席：<b>${n.length}名</b></div>`; };
+
+function heroCard(el, cap, x) {
+  if (!x) { el.innerHTML = `<div class="cap">${cap}</div><div class="empty">予定はまだありません</div>`; return; }
+  el.innerHTML = `<div class="cap">${cap}</div>
+    <div class="big"><span class="date">${x.m}/${x.d}</span><span class="wk">（${esc(wd(x))}）</span>${tag(x)}</div>
+    ${strip(x.detail, x.links) ? `<div class="det">${esc(strip(x.detail, x.links))}</div>` : ''}
+    ${strip(x.event, x.links) ? `<div class="ev">${esc(strip(x.event, x.links))}</div>` : ''}
+    ${linkHtml(x)}${absHtml(x.k)}`;
+}
+// 次の試合と、フォーメーション動画
+const VIDEOS = DATA.videos || [];
+try {
+  const box = $('theme');
+  const nm = all.find(x => x.k >= TODAY && ['tm', 'game'].includes(x.kind));
+  let head = '<span>フォーメーション</span>', sub = '';
+  if (nm) {
+    const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const left = Math.round((new Date(nm.y, nm.m - 1, nm.d) - t0) / 86400000);
+    const det = strip(nm.detail, nm.links); const kt = (det.match(/\d{1,2}[:：]\d{2}/) || [''])[0];
+    const opp = (det.split('\n')[0].replace(/[\s　]*\d{1,2}[:：]\d{2}.*$/, '') || nm.title || '次の試合').trim();
+    const cd = left <= 0 ? '今日が試合' : left === 1 ? 'あした' : 'あと' + left + '日';
+    head = `<span>${esc(opp)}</span><span class="cd">${cd}</span>`;
+    sub = `<div class="nm">${nm.m}/${nm.d}（${esc(wd(nm))}）${esc(nm.title || '')}${kt ? '　' + esc(kt) + '〜' : ''}</div>`;
+  }
+  const vids = (VIDEOS || []).filter(v => v && /^https:\/\//.test(v.url));
+  if (nm || vids.length) {
+    box.hidden = false;
+    box.innerHTML = `<div class="cap">${head}</div>${sub}
+      ${vids.length ? `<div class="sl4 sl3">${vids.map((v, i) => `<div class="s4"><button class="th4" type="button" data-v="${i}"><video muted playsinline preload="metadata" src="${esc(v.url)}#t=0.5"></video><span class="pl"><i></i></span><span class="lb">${esc(v.title)}</span></button></div>`).join('')}</div>` : ''}`;
+  }
+  box.addEventListener('click', e => {
+    const b = e.target.closest('[data-v]'); if (!b) return;
+    const v = vids[+b.dataset.v]; if (!v) return;
+    $('ovb').innerHTML = `<h3>${esc(v.title)}</h3><div class="vid"><video src="${esc(v.url)}" controls autoplay playsinline></video></div><button class="cl" type="button">閉じる</button>`;
+    $('ov').classList.add('on');
+  });
+  $('ov').addEventListener('click', e => { if (e.target === $('ov') || e.target.closest('.cl')) { $('ovb').innerHTML = ''; $('ov').classList.remove('on'); } });
+} catch (err) { console.error(err); }
+
+// ---------- 月のカレンダー表示 ----------
+let calView = false;
+function renderCal() {
+  const box = $('cal');
+  const mo = DATA.months[cur];
+  if (!mo) { box.innerHTML = ''; return; }
+  const first = new Date(mo.y, mo.m - 1, 1).getDay();
+  const last = new Date(mo.y, mo.m, 0).getDate();
+  const byD = {}; mo.days.forEach(d => byD[d.d] = d);
+  const short = d => !d || !d.title ? '' : d.kind === 'tm' ? '練試' : d.kind === 'game' ? '公式' : d.kind === 'off' ? 'OFF' : d.kind === 'tr' ? '練習' : String(d.title).slice(0, 3);
+  let h = '日月火水木金土'.split('').map((w, i) => `<div class="cw ${i === 0 ? 'sun' : i === 6 ? 'sat' : ''}">${w}</div>`).join('');
+  for (let i = 0; i < first; i++) h += '<div class="cc empty"></div>';
+  for (let n = 1; n <= last; n++) {
+    const d = byD[n], k = key(mo.y, mo.m, n), w = (first + n - 1) % 7;
+    const hol = d && /祝|休日/.test(d.event || '');
+    h += `<button type="button" class="cc ${k === TODAY ? 'today' : ''} ${k < TODAY ? 'past' : ''}" data-day="${n}">
+      <span class="cn ${w === 0 || hol ? 'sun' : w === 6 ? 'sat' : ''}">${n}</span>
+      ${d && d.title ? `<span class="cb k-${d.kind}">${esc(short(d))}</span>` : ''}
+      ${d && strip(d.detail, d.links) && d.kind !== 'off' ? `<span class="ct">${esc(strip(d.detail, d.links).split('\n')[0])}</span>` : ''}</button>`;
+  }
+  box.innerHTML = `<div class="cgrid">${h}</div><p class="chint">日付をタップすると、その日の予定を表示します</p>`;
+}
+function setView(cal) {
+  calView = cal;
+  $('cal').hidden = !cal; $('list').hidden = cal;
+  document.querySelectorAll('#viewsw button').forEach(b => b.classList.toggle('on', (b.dataset.view === 'cal') === cal));
+  if (cal) renderCal();
+}
+$('viewsw').addEventListener('click', e => { const b = e.target.closest('button'); if (b) setView(b.dataset.view === 'cal'); });
+$('months').addEventListener('click', () => setTimeout(() => { if (calView) renderCal(); }, 0));
+$('cal').addEventListener('click', e => {
+  const b = e.target.closest('[data-day]'); if (!b) return;
+  const n = +b.dataset.day, mo = DATA.months[cur];
+  if (key(mo.y, mo.m, n) < TODAY) { showPast = true; }
+  setView(false);
+  renderList();
+  const row = [...document.querySelectorAll('#list .day')].find(r => { const x = r.querySelector('.dn b'); return x && +x.textContent === n; });
+  if (row) { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); row.classList.add('flash'); setTimeout(() => row.classList.remove('flash'), 1600); }
+});
+heroCard($('today'), '今日', all.find(x => x.k === TODAY));
+
+// 月の切りかえ
+const ym = now.getFullYear() * 100 + now.getMonth() + 1;
+let cur = DATA.months.findIndex(mo => mo.y * 100 + mo.m === ym);
+if (cur < 0) cur = Math.max(0, DATA.months.findIndex(mo => mo.y * 100 + mo.m > ym));
+
+let showPast = false;
+function renderNav() {
+  $('months').innerHTML = DATA.months.map((mo, i) =>
+    `<button data-i="${i}" class="${i === cur ? 'on' : ''}">${mo.y !== now.getFullYear() ? mo.y + '年' : ''}${mo.m}月</button>`).join('');
+  const on = $('months').querySelector('.on');
+  if (on) on.scrollIntoView({ inline: 'center', block: 'nearest' });
+}
+function renderList() {
+  const mo = DATA.months[cur];
+  if (!mo) { $('list').innerHTML = '<div class="empty">予定表がありません</div>'; return; }
+  $('upd').textContent = mo.updated ? '最終更新 ' + mo.updated : '';
+  const past = mo.days.filter(d => key(mo.y, mo.m, d.d) < TODAY).length;
+  const partial = past > 0 && past < mo.days.length;
+  const hide = partial && !showPast;
+  const btn = partial ? `<button class="more" type="button">${showPast ? '▲ 過去の日をかくす' : '▼ 過去の日を見る（' + past + '日分）'}</button>` : '';
+  $('list').innerHTML = btn + mo.days.filter(d => !hide || key(mo.y, mo.m, d.d) >= TODAY).map(d => {
+    const k = key(mo.y, mo.m, d.d), w = wd(Object.assign({ y: mo.y, m: mo.m }, d));
+    const cls = ['day', k < TODAY ? 'past' : '', k === TODAY ? 'today' : '', w === '土' ? 'sat' : '', w === '日' ? 'sun' : '', /祝|休日/.test(d.event) ? 'hol' : ''].join(' ');
+    return `<div class="${cls}" ${k === TODAY ? 'id="todayRow"' : ''}>
+      <div class="dn"><b>${d.d}</b><span>${esc(w)}</span></div>
+      <div><div class="line1">${tag(d)}${strip(d.detail, d.links) ? `<span class="det">${esc(strip(d.detail, d.links))}</span>` : ''}</div>
+      ${strip(d.event, d.links) ? `<div class="ev">${esc(strip(d.event, d.links))}</div>` : ''}${linkHtml(d)}${absHtml(k)}</div></div>`;
+  }).join('') || '<div class="empty">この月の予定はまだありません</div>';
+}
+$('months').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  cur = +b.dataset.i; showPast = false; renderNav(); renderList();
+if (DATA.generated) $('gen').textContent = 'この予定は ' + DATA.generated + ' 時点のものです';
+});
+$('list').addEventListener('click', e => {
+  if (!e.target.closest('.more')) return;
+  showPast = !showPast; renderList();
+});
+renderNav(); renderList();
+}
+</script>
+</body>
+</html>
