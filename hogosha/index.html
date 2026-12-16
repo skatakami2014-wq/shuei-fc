@@ -139,6 +139,14 @@ h1{margin:0;font-size:26px;letter-spacing:.06em;line-height:1.15}
 .sl3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .th4 video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;background:#0c1428}
 .vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+/* フォーメーション動画：左右の空いた部分を切って、ピッチだけを大きく見せる（ピッチは動画の中央 約56%） */
+.vid.pf{aspect-ratio:1030/800;width:min(100%,calc((100vh - 110px)*1.2875));margin:0 auto;border-radius:8px;background:#2f6b33}
+.vid.pf video{object-fit:cover;object-position:50% 50%;background:#2f6b33}
+.ov:has(.vw){padding:4px}
+.ovb.vw{padding:8px 6px 8px;max-width:980px}
+.ovb.vw h3{font-size:16px;margin:0 4px 6px}
+.ovb.vw .cl{margin-top:8px;min-height:42px}
+.sl3 .th4{aspect-ratio:1030/800}
 .pt{font-size:17px;font-weight:900;color:#fff;line-height:1.3}
 .hd{padding-top:10px;padding-bottom:10px}.emb{width:42px;height:42px}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:-28px 0 30px}
@@ -276,10 +284,11 @@ try {
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-v]'); if (!b) return;
     const v = vids[+b.dataset.v]; if (!v) return;
-    $('ovb').innerHTML = `<h3>${esc(v.title)}</h3><div class="vid"><video src="${esc(v.url)}" controls autoplay playsinline></video></div><button class="cl" type="button">閉じる</button>`;
+    $('ovb').innerHTML = `<h3>${esc(v.title)}</h3><div class="vid pf"><video src="${esc(v.url)}" controls autoplay playsinline></video></div><button class="cl" type="button">閉じる</button>`;
+    $('ovb').classList.add('vw');
     $('ov').classList.add('on');
   });
-  $('ov').addEventListener('click', e => { if (e.target === $('ov') || e.target.closest('.cl')) { $('ovb').innerHTML = ''; $('ov').classList.remove('on'); } });
+  $('ov').addEventListener('click', e => { if (e.target === $('ov') || e.target.closest('.cl')) { $('ovb').innerHTML = ''; $('ovb').classList.remove('vw'); $('ov').classList.remove('on'); } });
 } catch (err) { console.error(err); }
 
 // ---------- 月のカレンダー表示 ----------
