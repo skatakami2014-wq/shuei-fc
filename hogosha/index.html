@@ -4,7 +4,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHUEI FC 練習予定（保護者用）</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="emblem.webp">
+<!-- ホーム画面のアイコン（iPhone / Android） -->
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="SHUEI FC">
+<meta name="theme-color" content="#14254a">
 <meta charset="utf-8">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Oswald:wght@500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -135,18 +140,6 @@ h1{margin:0;font-size:26px;letter-spacing:.06em;line-height:1.15}
 .th4 .ic4{position:absolute;left:3px;top:3px;width:36%;max-width:38px;border-radius:6px;height:auto;box-shadow:0 1px 3px rgba(0,0,0,.45)}
 .th4.none{background:#1a2c55}
 .th4.none .ic4{position:static;width:auto;max-width:none;height:100%;margin:0 auto;display:block;box-shadow:none;border-radius:0}
-/* フォーメーション動画（3本） */
-.sl3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.th4 video{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;background:#0c1428}
-.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-/* フォーメーション動画：左右の空いた部分を切って、ピッチだけを大きく見せる（ピッチは動画の中央 約56%） */
-.vid.pf{aspect-ratio:1030/800;width:min(100%,calc((100vh - 110px)*1.2875));margin:0 auto;border-radius:8px;background:#2f6b33}
-.vid.pf video{object-fit:cover;object-position:50% 50%;background:#2f6b33}
-.ov:has(.vw){padding:4px}
-.ovb.vw{padding:8px 6px 8px;max-width:980px}
-.ovb.vw h3{font-size:16px;margin:0 4px 6px}
-.ovb.vw .cl{margin-top:8px;min-height:42px}
-.sl3 .th4{aspect-ratio:1030/800}
 .pt{font-size:17px;font-weight:900;color:#fff;line-height:1.3}
 .hd{padding-top:10px;padding-bottom:10px}.emb{width:42px;height:42px}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:-28px 0 30px}
@@ -197,8 +190,10 @@ h1{margin:0;font-size:26px;letter-spacing:.06em;line-height:1.15}
 </main>
 
 <p class="note" id="gen"></p>
-<div class="ov" id="ov"><div class="ovb" id="ovb"></div></div>
 <script>
+// アプリとして開きっぱなしのとき、10分以上たって戻ってきたら最新の予定を読み直す
+const openedAt = Date.now();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - openedAt > 600000) location.reload(); });
 fetch('schedule.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.json()).then(start).catch(e => { console.error(e); document.getElementById('list').innerHTML = '<div class="empty">予定を読みこめませんでした。時間をおいて開き直してください。</div>'; });
 function start(DATA) {
 DATA.absences = [];
@@ -259,12 +254,11 @@ function oppHtml(name) {
     return `<div class="rr"><span class="rd">${g.m}/${g.d}</span><span class="rc">${g.comp ? '（' + esc(g.comp) + '）' : ''}</span><span class="rv">vs ${esc(g.vs)}</span><span class="rs ${r}">${r ? '<i>' + lab[r] + '</i>' : ''}${esc(g.score)}</span></div>`; }).join('');
   return `<div class="opp">${o.league ? `<div class="lg">${esc(o.name)}の所属：<b>${esc(o.league)}</b></div>` : ''}${rows ? `<div class="rh">${esc(o.name)}の直近の戦績</div>${rows}` : ''}${rows && o.src ? `<div class="src">出典：${esc(o.src)}</div>` : ''}</div>`;
 }
-// 次の試合と、フォーメーション動画
-const VIDEOS = DATA.videos || [];
+// 次の試合
 try {
   const box = $('theme');
   const nm = all.find(x => x.k >= TODAY && ['tm', 'game'].includes(x.kind));
-  let head = '<span>フォーメーション</span>', sub = '';
+  let head = '', sub = '';
   if (nm) {
     const t0 = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const left = Math.round((new Date(nm.y, nm.m - 1, nm.d) - t0) / 86400000);
@@ -275,20 +269,10 @@ try {
     sub = `<div class="nm">${nm.m}/${nm.d}（${esc(wd(nm))}）${esc(nm.title || '')}${kt ? '　<span class="tm">' + esc(kt) + '〜</span>' : ''}</div>`;
     sub += oppHtml(opp);
   }
-  const vids = (VIDEOS || []).filter(v => v && /^https:\/\//.test(v.url));
-  if (nm || vids.length) {
+  if (nm) {
     box.hidden = false;
-    box.innerHTML = `<div class="cap">${head}</div>${sub}
-      ${vids.length ? `<div class="sl4 sl3">${vids.map((v, i) => `<div class="s4"><button class="th4" type="button" data-v="${i}"><video muted playsinline preload="metadata" src="${esc(v.url)}#t=0.5"></video><span class="pl"><i></i></span><span class="lb">${esc(v.title)}</span></button></div>`).join('')}</div>` : ''}`;
+    box.innerHTML = `<div class="cap">${head}</div>${sub}`;
   }
-  box.addEventListener('click', e => {
-    const b = e.target.closest('[data-v]'); if (!b) return;
-    const v = vids[+b.dataset.v]; if (!v) return;
-    $('ovb').innerHTML = `<h3>${esc(v.title)}</h3><div class="vid pf"><video src="${esc(v.url)}" controls autoplay playsinline></video></div><button class="cl" type="button">閉じる</button>`;
-    $('ovb').classList.add('vw');
-    $('ov').classList.add('on');
-  });
-  $('ov').addEventListener('click', e => { if (e.target === $('ov') || e.target.closest('.cl')) { $('ovb').innerHTML = ''; $('ovb').classList.remove('vw'); $('ov').classList.remove('on'); } });
 } catch (err) { console.error(err); }
 
 // ---------- 月のカレンダー表示 ----------
