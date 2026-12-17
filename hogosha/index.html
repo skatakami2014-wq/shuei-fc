@@ -143,6 +143,9 @@ h1{margin:0;font-size:26px;letter-spacing:.06em;line-height:1.15}
 .pt{font-size:17px;font-weight:900;color:#fff;line-height:1.3}
 .hd{padding-top:10px;padding-bottom:10px}.emb{width:42px;height:42px}
 .note{font-size:13px;color:var(--mute);text-align:center;margin:-28px 0 30px}
+/* 登録方法の案内へのリンク（ホーム画面のアイコンから開いたときは出さない） */
+.addl{display:flex;align-items:center;justify-content:center;min-height:44px;margin:12px 0 -4px;font-size:15px;font-weight:700;color:var(--tr)}
+@media (display-mode:standalone){.addl{display:none}}
 /* 時間を目立たせる */
 .tm{display:inline-block;font:600 1.3em/1.1 Oswald,"Zen Kaku Gothic New",sans-serif;color:#d4500c;letter-spacing:.02em;white-space:nowrap}
 .tm::before{content:"";display:inline-block;width:.72em;height:.72em;margin-right:.18em;vertical-align:-.04em;border:.12em solid currentColor;border-radius:50%;box-sizing:border-box;background:linear-gradient(currentColor,currentColor) 50% 18%/.1em 38% no-repeat,linear-gradient(currentColor,currentColor) 66% 50%/32% .1em no-repeat}
@@ -172,6 +175,7 @@ h1{margin:0;font-size:26px;letter-spacing:.06em;line-height:1.15}
 </header>
 
 <main class="wrap">
+  <a class="addl" href="add.html">スマホのホーム画面に追加する方法</a>
   <section class="theme" id="theme" hidden></section>
   <div class="hero">
     <div class="card" id="today"></div>
