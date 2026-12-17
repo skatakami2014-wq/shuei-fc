@@ -150,6 +150,8 @@ h1{margin:0;font-size:26px;letter-spacing:.06em;line-height:1.15}
 .tm{display:inline-block;font:600 1.3em/1.1 Oswald,"Zen Kaku Gothic New",sans-serif;color:#d4500c;letter-spacing:.02em;white-space:nowrap}
 .tm::before{content:"";display:inline-block;width:.72em;height:.72em;margin-right:.18em;vertical-align:-.04em;border:.12em solid currentColor;border-radius:50%;box-sizing:border-box;background:linear-gradient(currentColor,currentColor) 50% 18%/.1em 38% no-repeat,linear-gradient(currentColor,currentColor) 66% 50%/32% .1em no-repeat}
 .theme .nm .tm{font-size:1.45em}
+/* 次の試合の日付と種類（練習試合など）も、時間と同じ大きさにする */
+.theme .nm .nmd{display:inline-block;font:600 1.45em/1.1 Oswald,"Zen Kaku Gothic New",sans-serif;color:var(--ink);letter-spacing:.02em}
 @media (prefers-color-scheme:dark){.tm{color:#ff9d5c}}
 /* 対戦相手の所属リーグと直近の戦績 */
 .opp{margin:8px 0 2px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--navy) 6%,var(--card));border:1px solid var(--line)}
@@ -256,7 +258,7 @@ function oppHtml(name) {
   const lab = { w: '勝', l: '負', dr: '分' };
   const rows = (o.games || []).map(g => { const r = resultOf(g.score);
     return `<div class="rr"><span class="rd">${g.m}/${g.d}</span><span class="rc">${g.comp ? '（' + esc(g.comp) + '）' : ''}</span><span class="rv">vs ${esc(g.vs)}</span><span class="rs ${r}">${r ? '<i>' + lab[r] + '</i>' : ''}${esc(g.score)}</span></div>`; }).join('');
-  return `<div class="opp">${o.league ? `<div class="lg">${esc(o.name)}の所属：<b>${esc(o.league)}</b></div>` : ''}${rows ? `<div class="rh">${esc(o.name)}の直近の戦績</div>${rows}` : ''}${rows && o.src ? `<div class="src">出典：${esc(o.src)}</div>` : ''}</div>`;
+  return `<div class="opp">${o.league ? `<div class="lg">所属：<b>${esc(o.league)}</b></div>` : ''}${rows ? `<div class="rh">直近の戦績</div>${rows}` : ''}${rows && o.src ? `<div class="src">出典：${esc(o.src)}</div>` : ''}</div>`;
 }
 // 次の試合
 try {
@@ -270,7 +272,7 @@ try {
     const opp = (det.split('\n')[0].replace(/[\s　]*\d{1,2}[:：]\d{2}.*$/, '') || nm.title || '次の試合').trim();
     const cd = left <= 0 ? '今日が試合' : left === 1 ? 'あした' : 'あと' + left + '日';
     head = `<span>${esc(opp)}</span><span class="cd">${cd}</span>`;
-    sub = `<div class="nm">${nm.m}/${nm.d}（${esc(wd(nm))}）${esc(nm.title || '')}${kt ? '　<span class="tm">' + esc(kt) + '〜</span>' : ''}</div>`;
+    sub = `<div class="nm"><span class="nmd">${nm.m}/${nm.d}（${esc(wd(nm))}）${esc(nm.title || '')}</span>${kt ? '　<span class="tm">' + esc(kt) + '〜</span>' : ''}</div>`;
     sub += oppHtml(opp);
   }
   if (nm) {
